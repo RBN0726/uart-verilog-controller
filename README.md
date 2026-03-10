@@ -1,59 +1,106 @@
 # UART Communication Controller (Verilog)
 
 ## Overview
-This project implements a UART (Universal Asynchronous Receiver Transmitter)
-communication controller in Verilog HDL. The design includes both
-transmitter and receiver modules along with a baud rate generator.
 
-The system was simulated using Icarus Verilog and waveform verification
-was performed using Surfer waveform viewer.
+This project implements a **UART (Universal Asynchronous Receiver Transmitter) controller** in Verilog HDL.  
+The design supports serial communication with configurable baud rate generation and includes both **transmitter and receiver modules**.
 
-## Architecture
+The system was verified using **Icarus Verilog simulation**, and waveform analysis was performed using a VCD viewer.
 
-Modules implemented:
+---
 
-- baud_generator.v → Generates UART baud clock
-- uart_tx.v → Serial data transmitter
-- uart_rx.v → Serial data receiver
-- uart_top.v → Integrates TX and RX modules
-- uart_tb.v → Testbench for verification
+## Features
 
-## System Block Diagram
+- UART Transmitter
+- UART Receiver
+- Baud Rate Generator
+- Loopback Echo System
+- Verilog Testbench for verification
+- Waveform simulation using VCD
+
+---
+
+## System Architecture
 
 +---------------------+
-      |  Baud Generator     |
-      +----------+----------+
-                 |
-        +--------v-------+
-        |   UART TX      |
-        +--------+-------+
-                 |
-             Serial Line
-                 |
-        +--------v-------+
-        |   UART RX      |
-        +--------+-------+
-                 |
-             Output Data
+           |  Baud Generator     |
+           +----------+----------+
+                      |
+             +--------v--------+
+             |   UART TX       |
+             +--------+--------+
+                      |
+                Serial Line
+                      |
+             +--------v--------+
+             |   UART RX       |
+             +--------+--------+
+                      |
+                Output Data
+---
 
-##Simulation Flow 
-1.Compile Verilog Modules
-2. Run simulation
-3. View waveform
+## Project Structure
 
-## Example Waveform
+uart-verilog-controller
+│
+├── rtl
+│   ├── baud_generator.v
+│   ├── uart_tx.v
+│   ├── uart_rx.v
+│   └── uart_top.v
+│
+├── tb
+│   └── uart_tb.v
+│
+├── sim
+│   └── uart_wave.vcd
+│
+├── docs
+│   └── images
+│       └── uart_waveform.png
+│
+└── README.md
 
-Simulation waveform confirming UART transmission.
+
+---
+
+## Simulation Flow
+
+### Compile Design
+
+### Run Simulation
+
+### View Waveform
+
+---
+
+## Example UART Waveform
+
+![UART Waveform](docs/images/uart_waveform.png)
+
+The waveform confirms correct UART frame transmission including:
+
+- Start bit
+- 8 data bits
+- Stop bit
+
+---
 
 ## Applications
 
-- FPGA communication interfaces
+UART communication is widely used in:
+
 - Embedded systems
-- Sensor data transmission
-- Microcontroller communication
+- Microcontroller debugging
+- Sensor communication
+- FPGA-based data transmission
+- Industrial automation systems
+
+---
 
 ## Author
 
-Rajat Nair  
+**Rajat Nair**  
 B.Tech Electronics and Instrumentation  
 VIT Vellore
+
